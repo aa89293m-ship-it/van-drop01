@@ -1,0 +1,74 @@
+@font-face{font-family:'VanAnton';src:url('fonts/anton.woff') format('woff');font-display:swap}
+html,body{margin:0;background:#0a0a0a}
+.van{--cream:#efe9dc;--lime:#c6ff1a;--ink:#0a0a0a;background:var(--ink);color:var(--cream);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.van *{box-sizing:border-box}
+.van img{display:block;max-width:100%;height:auto}
+.van h1,.van h2,.van h3{font-family:'VanAnton',Impact,'Arial Narrow',sans-serif;font-weight:400;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.van-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--cream);border-radius:999px;color:var(--cream);text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.van-btn:hover{background:var(--cream);color:var(--ink)}
+.van-btn.is-lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.van-hero{position:relative;height:680px;overflow:hidden;background:#000}
+.van-hero-img{position:absolute;top:0;left:0;right:0;bottom:0}
+.van-hero-img picture,.van-hero-img img{width:100%;height:100%}
+.van-hero-img img{object-fit:cover;object-position:50% 30%;filter:brightness(.85);animation:van-fade 1.2s ease both}
+.van-hero:after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.9));pointer-events:none}
+.van-glow{position:absolute;left:50%;top:18%;width:520px;height:520px;margin-left:-260px;border-radius:50%;background:radial-gradient(circle,rgba(198,255,26,.5),rgba(198,255,26,.16) 40%,rgba(198,255,26,0) 70%);pointer-events:none;z-index:1}
+.van-hero-top{position:absolute;z-index:3;top:18px;left:20px;right:20px;display:flex;justify-content:space-between;font-weight:700;font-size:13px;letter-spacing:.18em}
+.van-hero-top span:last-child{color:var(--ink);background:var(--lime);padding:4px 10px;border-radius:999px;letter-spacing:.1em}
+.van-word{position:absolute;z-index:2;left:0;right:0;bottom:150px;display:flex;justify-content:center;font-size:min(54vw,300px);line-height:.82;color:var(--cream)}
+.van-letter{display:inline-block;animation:van-slam .8s cubic-bezier(.2,.9,.1,1) both}
+.van-hero-bottom{position:absolute;z-index:3;left:20px;right:20px;bottom:22px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.van-hero-bottom p{margin:0;font-size:15px;max-width:260px;opacity:.9}
+@keyframes van-slam{from{transform:translateY(110%) rotate(6deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes van-fade{from{opacity:0}to{opacity:1}}
+.van-mq{overflow:hidden;background:var(--lime);color:var(--ink);padding:10px 0;transform:rotate(-1.2deg);margin:14px -10px}
+.van-mq.is-rev{background:var(--cream);transform:rotate(1.2deg)}
+.van-mq-track{display:flex;width:max-content;animation:van-mq 28s linear infinite}
+.van-mq.is-rev .van-mq-track{animation-direction:reverse}
+.van-mq-row{display:flex}
+.van-mq-row span{font-family:'VanAnton',Impact,sans-serif;font-size:34px;padding:0 14px;white-space:nowrap;display:inline-flex;align-items:center;gap:28px}
+.van-mq-row i{font-style:normal;font-size:22px}
+@keyframes van-mq{to{transform:translateX(-50%)}}
+.van-sec{padding:56px 0 24px}
+.van-sec-h{display:flex;justify-content:space-between;align-items:flex-end;padding:0 20px 22px}
+.van-sec-h h2{font-size:56px;line-height:.9}
+.van-sec-h p{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);font-weight:700}
+.van-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.van-card{background:#141414;border-radius:14px;overflow:hidden;outline-offset:3px;transition:transform .25s ease,box-shadow .25s}
+.van-card:hover,.van-card:focus,.van-card.is-on{box-shadow:0 0 0 2px var(--lime)}
+.van-card-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#141414}
+.van-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.van-card:hover .van-card-img img,.van-card.is-on .van-card-img img{transform:scale(1.08)}
+.van-card-n{position:absolute;top:10px;left:10px;font-family:'VanAnton',Impact,sans-serif;font-size:22px;color:var(--lime)}
+.van-card-info{padding:12px;display:flex;flex-direction:column;gap:8px}
+.van-card-info h3{font-size:22px;line-height:1}
+.van-card-info p{margin:4px 0 0;font-size:12px;opacity:.7;line-height:1.3}
+.van-card-info b{font-size:14px;color:var(--ink);background:var(--cream);padding:4px 10px;border-radius:999px;align-self:flex-start}
+.van-card:hover b,.van-card.is-on b{background:var(--lime)}
+.van-looks{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;-webkit-overflow-scrolling:touch}
+.van-look{position:relative;flex:0 0 78%;max-width:420px;aspect-ratio:4/5;margin:0;overflow:hidden;border-radius:14px;scroll-snap-align:center;background:#141414}
+.van-look img{width:100%;height:100%;object-fit:cover}
+.van-look figcaption{position:absolute;left:14px;bottom:12px;font-family:'VanAnton',Impact,sans-serif;font-size:26px;display:flex;gap:10px;align-items:baseline;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.van-look figcaption span{color:var(--lime);font-size:16px}
+.van-about{padding:72px 20px 24px}
+.van-about h2{font-size:72px;line-height:.88}
+.van-about em{font-style:normal;color:var(--lime)}
+.van-about p{margin:22px 0 0;font-size:17px;line-height:1.55;max-width:520px;opacity:.9}
+.van-contact{margin:40px 12px 0;padding:40px 22px 34px;background:var(--cream);color:var(--ink);border-radius:18px}
+.van-contact h2{font-size:80px;line-height:.86}
+.van-contact p{font-size:16px;line-height:1.5;margin:18px 0 22px;max-width:420px}
+.van-contact .van-btn{border-color:var(--ink);color:var(--ink)}
+.van-contact .van-btn.is-lime{color:var(--ink);border-color:var(--ink)}
+.van-foot{display:flex;flex-direction:column;gap:6px;padding:30px 20px 36px;font-size:11px;opacity:.6;letter-spacing:.04em}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(min-width:768px){
+.van-hero{height:860px}.van-word{font-size:520px;bottom:120px}
+.van-hero-bottom{flex-direction:row;justify-content:space-between;align-items:flex-end;left:40px;right:40px}.van-hero-top{left:40px;right:40px}
+.van-sec-h{padding:0 40px 28px}.van-sec-h h2{font-size:110px}
+.van-grid{grid-template-columns:repeat(4,1fr);padding:0 40px;gap:16px}
+.van-looks{padding:0 40px 8px;gap:16px}.van-look{flex-basis:380px}
+.van-about{padding:120px 40px 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}.van-about h2{font-size:150px}
+.van-contact{margin:60px 40px 0;padding:70px 56px}.van-contact h2{font-size:150px}
+.van-foot{flex-direction:row;justify-content:space-between;padding:40px}}
+@media(prefers-reduced-motion:reduce){.van-mq-track,.van-letter,.van-hero-img img{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
