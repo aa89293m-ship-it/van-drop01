@@ -28,3 +28,4 @@ jobs:
           git config user.email "assets-bot@users.noreply.github.com"
           git commit -m "Decode image assets"
           git push
+# trigger decode of VAN app icons 2026-12-09 21:05 UTC
