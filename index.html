@@ -111,7 +111,7 @@ if(seen||rm){gate.style.display='none'}
 else{
 var au=null,out=false;
 document.documentElement.classList.add('gate-open');
-try{au=new Audio('2-entry.m4a');au.preload='auto'}catch(e){au=null}
+var arm=function(){if(au||out)return;try{au=new Audio('2-entry.m4a');au.preload='auto'}catch(e){au=null}};setTimeout(arm,550)
 var shut=function(sound){if(out)return;out=true;
  if(sound&&au){try{au.currentTime=0;var pr=au.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
  gate.classList.add('is-out');try{sessionStorage.setItem('van_in','1')}catch(e){}
