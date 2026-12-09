@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>VAN | إدارة المنتجات</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#efe9dc;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding:16px;max-width:560px;margin:auto}
+h1{font:900 40px/1 Impact,'Arial Narrow Bold','Roboto Condensed',sans-serif-condensed,sans-serif;margin:6px 0 4px}a{color:#c6ff1a}
+.c{background:#141414;border:1px solid #2a2a2a;border-radius:14px;padding:14px;margin:12px 0}
+input,textarea{width:100%;padding:12px;margin:4px 0 10px;border-radius:10px;border:1px solid #3a3a3a;background:#0a0a0a;color:#efe9dc;font:inherit;font-size:16px}
+label{font-size:14px;opacity:.85}
+button{min-height:48px;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:16px;padding:0 18px;cursor:pointer;background:#c6ff1a;color:#0a0a0a}
+button.g{background:#2a2a2a;color:#efe9dc}button.r{background:#ff4d4d;color:#fff}
+.row{display:flex;gap:10px;align-items:center;margin:10px 0}.row img{width:56px;height:70px;object-fit:cover;border-radius:8px;background:#222}.row div{flex:1}.row small{opacity:.7}
+#msg{position:sticky;top:0;background:#c6ff1a;color:#0a0a0a;padding:10px;border-radius:10px;font-weight:700;display:none;z-index:5}
+#msg.err{background:#ff4d4d;color:#fff}.hide{display:none}#pv{max-width:140px;border-radius:10px;display:block;margin:6px 0}
+</style></head><body>
+<div id="msg"></div>
+<h1>VAN</h1><p>إدارة المنتجات. <a href="./">شوف الموقع</a></p>
+
+<div id="setup" class="c hide">
+<b>أول مرة بس: ربط الحساب</b>
+<p>1. افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">الرابط ده</a> (سجل دخول بحساب GitHub بتاعك).<br>
+2. Token name: اكتب van. Expiration: اختار No expiration أو سنة.<br>
+3. Repository access: Only select repositories، واختار van-drop01.<br>
+4. Permissions: Repository permissions، Contents، اختار Read and write.<br>
+5. دوس Generate token وانسخ الكود، وحطه تحت.</p>
+<label>الكود (Token)</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+<button id="savetok">حفظ</button> <small>الكود بيتحفظ على موبايلك بس.</small></div>
+
+<div id="main" class="hide">
+<button id="new">+ منتج جديد</button> <button class="g" id="out">خروج</button>
+<div id="list"></div>
+<div id="form" class="c hide"><b id="ft">منتج جديد</b>
+<label>الاسم</label><input id="nm"><label>السعر بالجنيه</label><input id="pr" type="number" inputmode="numeric">
+<label>الوصف</label><textarea id="ds" rows="2"></textarea>
+<label>الصورة</label><input id="ph" type="file" accept="image/*"><img id="pv" class="hide" alt="">
+<button id="sv">حفظ</button> <button class="g" id="cx">إلغاء</button></div>
+</div>
+
+<script>
+var OWNER='aa89293m-ship-it',REPO='van-drop01',BR='main',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
+var $=function(i){return document.getElementById(i)},T=localStorage.getItem('van_gh')||'',items=[],editing=null,photo=null;
+function say(t,e){var m=$('msg');m.textContent=t;m.className=e?'err':'';m.style.display='block';clearTimeout(say.t);say.t=setTimeout(function(){m.style.display='none'},e?9000:5000)}
+function hd(){return{Authorization:'Bearer '+T,Accept:'application/vnd.github+json'}}
+function b64u(s){return btoa(unescape(encodeURIComponent(s)))}
+function b64d(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
+function get(){return fetch(API+'products.json?ref='+BR+'&t='+Date.now(),{headers:hd(),cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status===401?'الكود غلط أو منتهي':'مشكلة '+r.status);return r.json()}).then(function(f){var j=JSON.parse(b64d(f.content));return{sha:f.sha,items:j.items||[]}})}
+function put(path,b64,msg,sha){var b={message:msg,content:b64,branch:BR};if(sha)b.sha=sha;return fetch(API+path,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},hd()),body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error('فشل الحفظ '+r.status);return r.json()})}
+function saveList(fn,msg){return get().then(function(c){var n=fn(c.items.slice());return put('products.json',b64u(JSON.stringify({v:1,items:n},null,1)),msg,c.sha).then(function(){items=n})})}
+function thumb(p){return p.img||('img/p-'+p.id+'.webp')}
+function draw(){var h='';items.forEach(function(p,i){h+='<div class="row"><img src="'+thumb(p).replace(/"/g,'')+'" alt=""><div><b>'+esc(p.name)+'</b><br><small>'+p.price+' جنيه</small></div><button class="g" data-e="'+i+'">تعديل</button><button class="r" data-d="'+i+'">مسح</button></div>'});$('list').innerHTML=h||'<p>مفيش منتجات.</p>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function load(){$('setup').className='c hide';$('main').className='';say('بحمّل المنتجات...');get().then(function(c){items=c.items;draw();$('msg').style.display='none'}).catch(function(e){say(e.message,1);if(/الكود/.test(e.message)){T='';localStorage.removeItem('van_gh');show()}})}
+function show(){if(T)load();else{$('main').className='hide';$('setup').className='c'}}
+$('savetok').onclick=function(){T=$('tok').value.trim();if(!T)return;localStorage.setItem('van_gh',T);$('tok').value='';load()};
+$('out').onclick=function(){localStorage.removeItem('van_gh');T='';show()};
+function form(i){editing=i;photo=null;var p=i==null?{}:items[i];$('ft').textContent=i==null?'منتج جديد':'تعديل المنتج';$('nm').value=p.name||'';$('pr').value=p.price||'';$('ds').value=p.desc||'';$('ph').value='';$('pv').className='hide';$('form').className='c';$('form').scrollIntoView()}
+$('new').onclick=function(){form(null)};$('cx').onclick=function(){$('form').className='c hide'};
+$('list').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.e!=null)form(+b.dataset.e);else if(b.dataset.d!=null){var p=items[+b.dataset.d];if(confirm('تمسح '+p.name+'؟')){say('بمسح...');saveList(function(a){return a.filter(function(x){return x.id!==p.id})},'Delete '+p.name).then(function(){draw();say('اتمسح. هيختفي من الموقع خلال دقيقة.')}).catch(function(e){say(e.message,1)})}}};
+$('ph').onchange=function(){var f=this.files[0];if(!f)return;var im=new Image();im.onload=function(){var W=640,H=800,r=Math.max(W/im.width,H/im.height),c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,W,H);x.drawImage(im,(W-im.width*r)/2,(H-im.height*r)/2,im.width*r,im.height*r);photo=c.toDataURL('image/jpeg',.72);$('pv').src=photo;$('pv').className=''};im.src=URL.createObjectURL(f)};
+$('sv').onclick=function(){var n=$('nm').value.trim(),pr=Math.round(+$('pr').value);if(!n||!(pr>0)){say('اكتب الاسم والسعر',1);return}
+if(editing==null&&!photo){say('اختار صورة للمنتج',1);return}
+var cur=editing==null?null:items[editing],id=cur?cur.id:'p'+Date.now().toString(36),d=$('ds').value.trim();$('sv').disabled=true;say('بحفظ...');
+var up=photo?put('img/'+id+'-'+Date.now().toString(36)+'.jpg',photo.split(',')[1],'Photo '+n):Promise.resolve(null);
+up.then(function(r){var path=r?r.content.path:(cur&&cur.img)||'';return saveList(function(a){var o={id:id,name:n,price:pr,desc:d,img:path};if(cur){for(var i=0;i<a.length;i++)if(a[i].id===id)a[i]=o}else a.push(o);return a},(cur?'Edit ':'Add ')+n)}).then(function(){draw();$('form').className='c hide';say('تم الحفظ. هيظهر في الموقع خلال دقيقة.')}).catch(function(e){say(e.message,1)}).then(function(){$('sv').disabled=false})};
+show();
+</script></body></html>
