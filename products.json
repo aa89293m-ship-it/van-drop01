@@ -1,0 +1,33 @@
+{
+ "v": 1,
+ "items": [
+  {
+   "id": "hoodie",
+   "name": "Heavy Hoodie",
+   "price": 1450,
+   "desc": "Oversized, black, lime stitch",
+   "img": ""
+  },
+  {
+   "id": "tee",
+   "name": "Boxy Tee",
+   "price": 650,
+   "desc": "Heavyweight, cream",
+   "img": ""
+  },
+  {
+   "id": "cargo",
+   "name": "Utility Cargo",
+   "price": 1250,
+   "desc": "Baggy, black, lime pulls",
+   "img": ""
+  },
+  {
+   "id": "cap",
+   "name": "Panel Cap",
+   "price": 450,
+   "desc": "Cream crown, black brim",
+   "img": ""
+  }
+ ]
+}
