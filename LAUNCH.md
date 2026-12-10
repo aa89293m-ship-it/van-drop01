@@ -1,17 +1,17 @@
-# Preview mode and the live-orders switch
+# Live orders switch
 
-The shop is in preview/test mode right now: prices and products are placeholders and no real order can be sent.
+The shop is taking real orders right now. `window.VAN_LIVE_ORDERS` in index.html is `true`.
 
-## Flip to real orders (one line)
+## Flip between test mode and real orders (one line)
 
 1. Open `index.html` in the GitHub web editor (pencil icon).
 2. Search the file for `VAN_LIVE_ORDERS` (Ctrl+F).
-3. Change `false` to `true`.
+3. `true` = real orders, `false` = preview/test mode.
 4. Commit changes.
 
-That is the whole switch. With `true` the shop sends real orders to Anas's inbox through Web3Forms and the yellow preview bar disappears.
+That is the whole switch. `true` sends real orders to Anas's inbox through Web3Forms and hides the yellow preview bar. `false` stops all sending, shows the bar `نسخة تجريبية — الأسعار والمنتجات مش نهائية`, and ends the checkout in a test confirmation.
 
-## What preview mode does while the switch is `false`
+## What preview mode does (switch `false`)
 
 - Yellow bar across the top: `نسخة تجريبية — الأسعار والمنتجات مش نهائية`
 - The order button reads `اطلب (تجريبي)`
