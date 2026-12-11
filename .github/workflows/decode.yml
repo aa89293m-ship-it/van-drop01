@@ -29,3 +29,4 @@ jobs:
           git commit -m "Decode image assets"
           git push
 # trigger decode of VAN app icons 2026-12-09 21:05 UTC
+# trigger decode of KAYAN app icons 2026-12-11 16:35 UTC
